@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Supabase Básico</title>
+</head>
+<body>
+  <h1>Conectado a Supabase 🚀</h1>
+
+  <button id="load">Cargar notas</button>
+  <ul id="notes"></ul>
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://ggxsznexavrumoiqaydc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_OUqcMDspIZ6MYAYo7byKLg_iQI-scN2";
+
+  // 👇 MUY IMPORTANTE: nombre distinto
+  const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  document.getElementById("load").addEventListener("click", async () => {
+    const { data, error } = await supabaseClient
+      .from("notes")
+      .select("*");
+
+    console.log("DATA 👉", data);
+    console.log("ERROR 👉", error);
+
+    const ul = document.getElementById("notes");
+ul.innerHTML = "";
+
+data.forEach(note => {
+  const li = document.createElement("li");
+  li.textContent = `${note.title}: ${note.content}`;
+  ul.appendChild(li);
+});
+
+  });
+</script>
+
+</body>
+</html>
